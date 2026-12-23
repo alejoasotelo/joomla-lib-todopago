@@ -18,6 +18,8 @@ define('TODOPAGO_WSDL_OPERATIONS',dirname(__FILE__).'/Operations.wsdl');
 
 class Sdk
 {
+	private $wsdl = array();
+	private $header_http = '';
 	private $host = NULL;
 	private $port = NULL;
 	private $user = NULL;
@@ -195,7 +197,7 @@ class Sdk
 	}
 
 	public static function sanitizeValue($string){
-		$string = htmlspecialchars_decode($string);
+		$string = htmlspecialchars_decode((string) $string);
 		$string = strip_tags($string);
 		$re = "/\\[(.*?)\\]|<(.*?)\\>/i";
 		$subst = "";
@@ -222,8 +224,10 @@ class Sdk
 		$xmlPayload .= "</Request>";
 
 		//Paso a UTF-8.
-		if(function_exists("mb_convert_encoding")) return mb_convert_encoding($xmlPayload, "UTF-8", "auto");    
-        else return utf8_encode($xmlPayload);
+		if (function_exists("mb_check_encoding") && !mb_check_encoding($xmlPayload, "UTF-8")) {
+			$xmlPayload = mb_convert_encoding($xmlPayload, "UTF-8", "ISO-8859-1");
+		}
+		return $xmlPayload;
 	}
 
 	/*
@@ -250,17 +254,17 @@ class Sdk
 	private function getAuthorizeAnswerResponse($authorizeAnswer){
 		$client = $this->getClientSoap('Authorize');
 		try {
-			$authorizeAnswer = $client->GetAuthorizeAnswer($authorizeAnswer);	
+			$response = $client->GetAuthorizeAnswer($authorizeAnswer);
 		} catch (\Exception $e) {
-			$authorizeAnswer = $client->GetAuthorizeAnswer($authorizeAnswer);
+			$response = $client->GetAuthorizeAnswer($authorizeAnswer);
 		}
 
-                if($authorizeAnswer->StatusCode == 702) {
-                        $client = $this->getClientSoap('Authorize','curl');
-                        $authorizeAnswer = $client->GetAuthorizeAnswer($authorizeAnswer);
-                }
+		if($response->StatusCode == 702) {
+			$client = $this->getClientSoap('Authorize','curl');
+			$response = $client->GetAuthorizeAnswer($authorizeAnswer);
+		}
 
-		return $authorizeAnswer;
+		return $response;
 	}
 
 	private function parseAuthorizeAnswerResponseToArray($authorizeAnswerResponse){
@@ -411,7 +415,6 @@ class Sdk
 		
 		$result = curl_exec($curl);
 		$http_status = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-		curl_close($curl);
 
 		if($http_status != 200) {
 			if($retry) {
@@ -420,6 +423,7 @@ class Sdk
 				return $this->doRest($url, $data, $method, $headers, true);
 			}
 		}
+		$result = (string) $result;
 		if( json_decode($result) != null ) {
 			return json_decode($result,true);
 		}

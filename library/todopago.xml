@@ -2,13 +2,14 @@
 <extension type="library" version="3.1">
 	<name>todopago</name>
 	<libraryname>todopago</libraryname>
-	<version>0.1</version>
+	<version>1.0.0</version>
 	<description>SDK de TodoPago.com</description>
 	<creationDate>2017</creationDate>
 	<copyright>C)2017 alejosotelo.com.ar</copyright>
 	<license>http://www.gnu.org/licenses/gpl-2.0.html GNU/GPL</license>
 	<author>Alejo Sotelo</author>
 	<authorUrl>http://alejosotelo.com.ar</authorUrl>
+	<namespace path="lib">TodoPago</namespace>
 	<files>
 		<folder>lib</folder>
 	</files>

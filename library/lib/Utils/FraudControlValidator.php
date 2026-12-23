@@ -70,13 +70,13 @@ class FraudControlValidator {
 	}
 
 	protected function clean($field) {
-		$field = preg_replace('![^'.preg_quote('-').'a-zA-Z0-_9@.\s]+!', '', $field);
+		$field = preg_replace('![^'.preg_quote('-').'a-zA-Z0-_9@.\s]+!', '', (string) $field);
 		$field = str_replace(array("<",">","="), "", $field);
 		return $field;
 	}
 
 	protected function truncate($field, $params) {
-		return substr($field, 0, $params[0]);
+		return substr((string) $field, 0, (int) $params[0]);
 	}
 
 	protected function hardcode($field, $params) {
@@ -93,11 +93,11 @@ class FraudControlValidator {
 	}
 
 	protected function upper($field) {
-		return strtoupper($field);
+		return strtoupper((string) $field);
 	}
 
 	protected function phone($number) {
-        $number = str_replace(array(" ","(",")","-","+"),"",$number);
+        $number = str_replace(array(" ","(",")","-","+"),"",(string) $number);
         
         if(substr($number,0,2)=="54") return $number;
         
@@ -111,12 +111,12 @@ class FraudControlValidator {
 	}
 
 	private function getCsitCant() {
-		$desc = $this->data["CSITPRODUCTDESCRIPTION"];
+		$desc = (string) ($this->data["CSITPRODUCTDESCRIPTION"] ?? "");
 		if(strlen($desc) > 254) {
 			$descs = explode("#", $desc);
 			$cant = count($descs);
 			if((254/$cant) < 19) {
-				foreach($descs as $d) {
+				foreach($descs as $i => $d) {
 					$descs[$i] = $this->truncate($d, array(254/19));
 				}		
 				$aux = "";			
@@ -145,12 +145,12 @@ class FraudControlValidator {
 	protected function csitFormat($field, $number = false) {
 		$cant = self::$csitcant;
 
-		$limit = (int)254/$cant ;
-		$arr = explode("#",$field);
+		$limit = (int) (254 / $cant);
+		$arr = explode("#", (string) $field);
 		$res = array();
 		if(count($arr) > $cant) {
 			for($i = 0; $i < $cant; $i++) {
-				$arr[$i] = $this->clean($res[$i]);
+				$arr[$i] = $this->clean($arr[$i]);
 				if($number) {
 					$res[$i] = $this->amount($arr[$i]);
 				} else {
@@ -172,7 +172,7 @@ class FraudControlValidator {
 	}
 
 	protected function amount($field) {
-		return number_format($field, 2, ".","");
+		return number_format((float) $field, 2, ".","");
 	}
 
 	public function __construct($data) {

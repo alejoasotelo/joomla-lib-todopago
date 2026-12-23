@@ -6,12 +6,13 @@ class Client extends \SoapClient
 {
 	protected $custom_headers;
 	
-	public function __doRequest($request, $location, $action, $version, $one_way = NULL)
+	// Firma compatible con PHP 7.1 a 8.5 (8.5 agrega $uriParserClass). No se llama al padre: el envío es por cURL.
+	public function __doRequest($request, $location, $action, $version, $one_way = false, $uriParserClass = null): ?string
     {
         $soap_request = $request;
 		
 		$context = $this->custom_headers;
-		$custom_headers = array_filter(explode("\r\n",$context['http']['header']));
+		$custom_headers = array_filter(explode("\r\n", $context['http']['header'] ?? ''));
 
         $headers = array(
             "Content-type: text/xml;charset=\"utf-8\"",
@@ -47,7 +48,6 @@ class Client extends \SoapClient
 			throw new \Exception($err);
         }
 
-        curl_close($soap_do);
         return $output;
     }
 

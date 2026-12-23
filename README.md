@@ -1,8 +1,12 @@
 # joomla-lib-todopago
 Libreria y plugin de TodoPago para instalar en Joomla.
-1. Se crea el zip de la libreria y del plugin.
+Compatible con Joomla 4, 5 y 6 (la librería también funciona en Joomla 3, con PHP 7.1 a 8.5).
+
+1. Se crea el zip de la libreria (contenido de `library/`) y del plugin (contenido de `plugin/`).
 2. Se instalan en joomla
 3. Se habilita el plugin y listo.
+
+El plugin requiere Joomla 4 o superior. La librería requiere la extensión `soap` y `curl` de PHP.
 
 # Para qué sirve?
 Sirve para usar el sdk php de TodoPago sin tener que añadir la libreria con composer en las extensiones. Creando la libreria queda instalado joomla y por lo tanto se puede reutilizar en otros componentes, modulos o plugins. De esta manera se evita tener diferentes versiones de TodoPago (en este caso) en las diferentes extensiones que utilicen dicho sdk.

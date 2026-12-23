@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<extension version="3.0" type="plugin" group="system" method="upgrade">
+<extension type="plugin" group="system" method="upgrade">
     <name>System - TodoPagoLib</name>
     <author>Alejo Sotelo</author>
-    <creationDate>March 2017</creationDate>
-    <copyright>Copyright (C) 2017 alejosotelo.com.ar.</copyright>
+    <creationDate>December 2026</creationDate>
+    <copyright>Copyright (C) 2017 - 2026 alejosotelo.com.ar.</copyright>
     <license>GNU General Public License version 2 or later.</license>
     <authorUrl>www.alejosotelo.com.ar</authorUrl>
-    <version>0.0.1</version>
+    <version>1.0.0</version>
     <description>Plugin para registrar la libreria de TodoPago.</description>
- 
+    <namespace path="src">AlejoSotelo\Plugin\System\TodoPagoLib</namespace>
+
     <files>
-        <filename plugin="todopagolib">todopagolib.php</filename>
-        <filename>index.html</filename>
+        <folder plugin="todopagolib">services</folder>
+        <folder>src</folder>
     </files>
 </extension>
